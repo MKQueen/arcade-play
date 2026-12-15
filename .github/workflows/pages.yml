@@ -29,6 +29,15 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:KEY -in games.enc | tar xf -
           sed -e '/^curl /d' -e '/^mkdir 下载/d' build.sh | bash
 
+      - name: Apply Paper Playground
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAPER: ${{ secrets.PAPER_FF5C96F879FA }}
+        run: |
+          set -euo pipefail
+          mkdir -p websites/arcade-play/paper
+          gh release download sealed-v1 -p paper-ff5c96f879fa.enc
+          node -e 'const b=require("fs").readFileSync("paper-ff5c96f879fa.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.PAPER,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/paper
       - name: Apply Poddle solo
         env:
           GH_TOKEN: ${{ github.token }}
