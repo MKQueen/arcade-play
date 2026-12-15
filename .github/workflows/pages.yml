@@ -48,6 +48,16 @@ jobs:
           set -euo pipefail
           gh release download sealed-v1 -p solo-b527c00caede.enc
           node -e 'const b=require("fs").readFileSync("solo-b527c00caede.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
+      - name: Apply Petride cadence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PEDAL: ${{ secrets.PEDAL_BA82748DDD06 }}
+        run: |
+          set -euo pipefail
+          test -d websites/arcade-play/petride
+          rm -f websites/arcade-play/petride/assets/data/su-crowd.js
+          gh release download sealed-v1 -p pedal-ba82748ddd06.enc
+          node -e 'const b=require("fs").readFileSync("pedal-ba82748ddd06.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.PEDAL,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/petride
       - name: Protect public pages
         run: |
           node <<'NODE'
