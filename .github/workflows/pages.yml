@@ -29,6 +29,14 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:KEY -in games.enc | tar xf -
           sed -e '/^curl /d' -e '/^mkdir 下载/d' build.sh | bash
 
+      - name: Apply Poddle solo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ secrets.SOLO_B527C00CAEDE }}
+        run: |
+          set -euo pipefail
+          gh release download sealed-v1 -p solo-b527c00caede.enc
+          node -e 'const b=require("fs").readFileSync("solo-b527c00caede.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
       - name: Protect public pages
         run: |
           node <<'NODE'
