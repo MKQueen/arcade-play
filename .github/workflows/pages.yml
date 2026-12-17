@@ -40,14 +40,6 @@ jobs:
           mkdir -p websites/arcade-play/paper
           gh release download sealed-v1 -p paper-ff5c96f879fa.enc
           node -e 'const b=require("fs").readFileSync("paper-ff5c96f879fa.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.PAPER,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/paper
-      - name: Apply Poddle solo
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SOLO: ${{ secrets.SOLO_B527C00CAEDE }}
-        run: |
-          set -euo pipefail
-          gh release download sealed-v1 -p solo-b527c00caede.enc
-          node -e 'const b=require("fs").readFileSync("solo-b527c00caede.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
       - name: Apply Petride cadence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,6 +50,14 @@ jobs:
           rm -f websites/arcade-play/petride/assets/data/su-crowd.js
           gh release download sealed-v1 -p pedal-019b13eaeab3.enc
           node -e 'const b=require("fs").readFileSync("pedal-019b13eaeab3.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.PEDAL,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/petride
+      - name: Apply Poddle solo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ secrets.SOLO_6AB80A3F12EE }}
+        run: |
+          set -euo pipefail
+          gh release download sealed-v1 -p solo-6ab80a3f12ee.enc
+          node -e 'const b=require("fs").readFileSync("solo-6ab80a3f12ee.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
       - name: Protect public pages
         run: |
           node <<'NODE'
