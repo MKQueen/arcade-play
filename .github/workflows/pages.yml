@@ -61,13 +61,13 @@ jobs:
       - name: Apply Power Rally
         env:
           GH_TOKEN: ${{ github.token }}
-          TENNIS: ${{ secrets.TENNIS_8ED9BD2C46A3 }}
+          TENNIS: ${{ secrets.TENNIS_FC619BA77908 }}
         run: |
           set -euo pipefail
-          gh release download sealed-v1 -p tennis-8ed9bd2c46a3.enc
+          gh release download sealed-v1 -p tennis-fc619ba77908.enc
           rm -rf websites/arcade-play/tennis
           mkdir -p websites/arcade-play/tennis
-          node -e 'const b=require("fs").readFileSync("tennis-8ed9bd2c46a3.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.TENNIS,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/tennis
+          node -e 'const b=require("fs").readFileSync("tennis-fc619ba77908.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.TENNIS,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/tennis
       - name: Protect public pages
         run: |
           node <<'NODE'
