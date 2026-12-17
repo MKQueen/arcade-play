@@ -63,11 +63,11 @@ jobs:
       - name: Apply Poddle solo
         env:
           GH_TOKEN: ${{ github.token }}
-          SOLO: ${{ secrets.SOLO_C80A24EC4A1F }}
+          SOLO: ${{ secrets.SOLO_13DFAF21224F }}
         run: |
           set -euo pipefail
-          gh release download sealed-v1 -p solo-c80a24ec4a1f.enc
-          node -e 'const b=require("fs").readFileSync("solo-c80a24ec4a1f.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
+          gh release download sealed-v1 -p solo-13dfaf21224f.enc
+          node -e 'const b=require("fs").readFileSync("solo-13dfaf21224f.enc"),d=require("crypto").createDecipheriv("aes-256-gcm",Buffer.from(process.env.SOLO,"hex"),b.subarray(0,12));d.setAuthTag(b.subarray(12,28));process.stdout.write(Buffer.concat([d.update(b.subarray(28)),d.final()]))' | tar xzf - -C websites/arcade-play/poddle
       - name: Protect public pages
         run: |
           node <<'NODE'
